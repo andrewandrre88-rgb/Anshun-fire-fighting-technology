@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-color: #111111;
+  --primary-container-color: #d71920;
+  --secondary-container-color: #fec300;
+  --surface-lowest: #0a0a0a;
+  --surface-low: #161616;
+  --surface: #1a1a1a;
+  --surface-high: #242424;
+  --surface-highest: #2e2e2e;
+  
+  --on-surface: #e5e2e1;
+  --on-surface-variant: #b5abab;
+  --outline: #444444;
+  --outline-variant: #5d3f3c;
+}
+
+:root.light {
+  --bg-color: #ffffff;
+  --primary-container-color: #d71920;
+  --secondary-container-color: #d71920;
+  --surface-lowest: #ffffff;
+  --surface-low: #fcfcfc;
+  --surface: #f5f5f5;
+  --surface-high: #ebebeb;
+  --surface-highest: #dddddd;
+  
+  --on-surface: #000000;
+  --on-surface-variant: #111111;
+  --outline: #000000;
+  --outline-variant: #d71920;
+}
+
+@theme {
+  --color-background: var(--bg-color);
+  --color-primary-container: var(--primary-container-color);
+  --color-secondary-container: var(--secondary-container-color);
+  --color-surface-container-lowest: var(--surface-lowest);
+  --color-surface-container-low: var(--surface-low);
+  --color-surface-container: var(--surface);
+  --color-surface-container-high: var(--surface-high);
+  --color-surface-container-highest: var(--surface-highest);
+  
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Light mode global overrides to transition the app beautifully */
+:root.light,
+:root.light body,
+:root.light main,
+:root.light .min-h-screen,
+:root.light .bg-\[\#111111\],
+:root.light .bg-black,
+:root.light .bg-black\/95,
+:root.light .bg-black\/80,
+:root.light .bg-black\/60,
+:root.light .bg-black\/75,
+:root.light .bg-black\/40 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+:root.light nav,
+:root.light .bg-\[\#0a0a0a\],
+:root.light .bg-\[\#121212\],
+:root.light .bg-\[\#141414\],
+:root.light .bg-\[\#151515\],
+:root.light .bg-\[\#161616\],
+:root.light .bg-\[\#1c1c1c\],
+:root.light .bg-\[\#181818\],
+:root.light .bg-surface-container,
+:root.light .bg-surface-container-low,
+:root.light .bg-surface-container-high,
+:root.light .bg-surface-container-highest {
+  background-color: #fafafa !important;
+}
+
+:root.light .bg-\[\#1a1515\],
+:root.light .bg-primary-container\/5 {
+  background-color: #fff5f5 !important;
+  border-color: #feb2b2 !important;
+}
+
+:root.light .bg-black\/40.border-l-4 {
+  background-color: #fff8f8 !important;
+  border-color: #d71920 !important;
+}
+
+:root.light .text-on-surface,
+:root.light .text-\[\#e5e2e1\],
+:root.light .text-\[\#bbb\],
+:root.light .text-\[\#ddd\],
+:root.light .text-white {
+  color: #000000 !important;
+}
+
+/* White text for primary-container colored buttons & badges MUST stay white */
+:root.light button.bg-primary-container,
+:root.light .bg-primary-container,
+:root.light button.bg-primary-container *,
+:root.light .bg-primary-container * {
+  color: #ffffff !important;
+}
+
+:root.light .text-on-surface-variant,
+:root.light .text-\[\#b5abab\],
+:root.light .text-\[\#888\],
+:root.light .text-\[\#888888\],
+:root.light .text-\[\#777777\],
+:root.light .text-\[\#999999\],
+:root.light .text-secondary-container {
+  color: #222222 !important;
+}
+
+:root.light h1,
+:root.light h2,
+:root.light h3,
+:root.light h4,
+:root.light h5,
+:root.light h6 {
+  color: #000000 !important;
+}
+
+:root.light p,
+:root.light li,
+:root.light td,
+:root.light th,
+:root.light span.text-on-surface-variant {
+  color: #111111 !important;
+}
+
+:root.light .text-primary-container,
+:root.light .text-[#ff0000],
+:root.light .text-glow-red {
+  color: #d71920 !important;
+  text-shadow: none !important;
+}
+
+:root.light .text-glow-yellow {
+  color: #d71920 !important; /* Yellow writing maps to red in light mode */
+  text-shadow: none !important;
+}
+
+:root.light .border-\[\#2e2e2e\],
+:root.light .border-\[\#222222\],
+:root.light .border-\[\#1e1e1e\],
+:root.light .border-\[\#252525\],
+:root.light .border-\[\#2d2d2d\],
+:root.light .border-outline,
+:root.light border {
+  border-color: #000000 !important;
+}
+
+:root.light .border-primary-container {
+  border-color: #d71920 !important;
+}
+
+:root.light .industrial-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(215, 25, 32, 0.12) 1px, transparent 0);
+}
+
+:root.light .blueprint-grid {
+  background-image: linear-gradient(rgba(215, 25, 32, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(215, 25, 32, 0.05) 1px, transparent 1px);
+}
+
+:root.light .red-light-leak {
+  background: radial-gradient(circle at 50% 0%, rgba(215, 25, 32, 0.05) 0%, transparent 65%);
+}
+
+/* Form controls light overrides */
+:root.light input,
+:root.light select,
+:root.light textarea {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+:root.light input:focus,
+:root.light select:focus,
+:root.light textarea:focus {
+  border-color: #d71920 !important;
+}
+
+:root.light ::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+:root.light ::-webkit-scrollbar-thumb {
+  background: #cccccc;
+}
+
+@layer utilities {
+  .industrial-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgba(215, 25, 32, 0.04) 1px, transparent 0);
+    background-size: 30px 30px;
+  }
+  
+  .blueprint-grid {
+    background-image: linear-gradient(rgba(215, 25, 32, 0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(215, 25, 32, 0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .red-light-leak {
+    background: radial-gradient(circle at 50% 0%, rgba(215, 25, 32, 0.12) 0%, transparent 65%);
+  }
+
+  .metallic-surface {
+    background: linear-gradient(145deg, #181818 0%, #121212 100%);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.02);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 12px rgba(215, 25, 32, 0.6);
+  }
+
+  .text-glow-yellow {
+    text-shadow: 0 0 12px rgba(254, 195, 0, 0.5);
+  }
+
+  .laser-line {
+    box-shadow: 0 0 8px #d71920;
+  }
+}
+
+/* Base modifications for scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2e2e;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d71920;
+}
+
+@keyframes pulse-laser {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.5; }
+}
+
+.flash-pulse {
+  animation: pulse-laser 2s infinite ease-in-out;
+}

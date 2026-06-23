@@ -1,0 +1,6 @@
+{
+  "name": "ANSHUN Firefighting Technology",
+  "description": "High-premium industrial B2B portal for ANSHUN certified firefighting and automated suppressions equipment, including technical catalogs, automated fire hazard configurators, and 3D factory tour simulators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
